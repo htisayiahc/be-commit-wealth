@@ -5,16 +5,19 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.UUID;
 
 @Getter
 @Setter
 public class GetWalletListResponseDto {
 
-    List<WalletListResponseDto> wallets;
+    List<WalletResponseDto> wallets;
 
     @Getter
     @Setter
-    public static class WalletListResponseDto {
+    public static class WalletResponseDto {
+        UUID walletId;
+
         String walletName;
 
         String walletType;

@@ -29,7 +29,7 @@ public class User {
     }
 
     @Id
-    private UUID id;
+    private UUID id = UUID.randomUUID();
 
     @Indexed(unique = true)
     private String username;

@@ -43,7 +43,7 @@ public class UserService {
         }
 
         User user = new User(request.getUsername(), request.getPassword(), request.getSalary(), request.getEmail(), request.getBirthdayDate());
-        user.setId(UUID.randomUUID());
+
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         User savedUser = userRepository.save(user);
 

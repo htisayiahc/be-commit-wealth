@@ -5,6 +5,7 @@ import io.mongock.api.annotations.Execution;
 import io.mongock.api.annotations.RollbackExecution;
 import org.springframework.data.mongodb.core.CollectionOptions;
 import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.schema.JsonSchemaObject;
 import org.springframework.data.mongodb.core.schema.JsonSchemaProperty;
 import org.springframework.data.mongodb.core.schema.MongoJsonSchema;
 import org.springframework.data.mongodb.core.validation.Validator;
@@ -14,28 +15,6 @@ public class V002_InitWalletSchema {
     @Execution
     public void execution(MongoTemplate mongoTemplate) {
         try {
-            MongoJsonSchema schema = MongoJsonSchema.builder()
-                    .required(
-                            "userId",
-                            "walletName",
-                            "walletType",
-                            "startBalance"
-                    )
-                    .properties(
-                            JsonSchemaProperty.string("userId"),
-                            JsonSchemaProperty.string("walletName"),
-                            JsonSchemaProperty.string("walletType"),
-                            JsonSchemaProperty.decimal128("incomeTotal"),
-                            JsonSchemaProperty.decimal128("expendTotal"),
-                            JsonSchemaProperty.decimal128("startBalance"),
-                            JsonSchemaProperty.decimal128("summary"),
-                            JsonSchemaProperty.date("createdAt"),
-                            JsonSchemaProperty.date("updatedAt"),
-                            JsonSchemaProperty.string("createdBy"),
-                            JsonSchemaProperty.string("updatedBy")
-                    )
-                    .build();
-
             CollectionOptions options = CollectionOptions.empty()
                     .validator(Validator.schema(schemaV2()));
 
@@ -57,9 +36,9 @@ public class V002_InitWalletSchema {
 
     public static MongoJsonSchema schemaV2() {
         return MongoJsonSchema.builder()
-                .required("userId", "walletName", "walletType", "startBalance")
+                .required("userId", "walletName", "walletType", "startBalance", "deleted")
                 .properties(
-                        JsonSchemaProperty.string("userId"),
+                        JsonSchemaProperty.named("userId").ofType(JsonSchemaObject.Type.binaryType()),
                         JsonSchemaProperty.string("walletName"),
                         JsonSchemaProperty.string("walletType"),
                         JsonSchemaProperty.decimal128("incomeTotal"),
@@ -69,7 +48,10 @@ public class V002_InitWalletSchema {
                         JsonSchemaProperty.date("createdAt"),
                         JsonSchemaProperty.date("updatedAt"),
                         JsonSchemaProperty.string("createdBy"),
-                        JsonSchemaProperty.string("updatedBy")
+                        JsonSchemaProperty.string("updatedBy"),
+                        JsonSchemaProperty.bool("deleted"),
+                        JsonSchemaProperty.date("deletedAt"),
+                        JsonSchemaProperty.string("deletedBy")
                 ).build();
     }
 }

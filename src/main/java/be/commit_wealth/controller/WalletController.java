@@ -23,7 +23,7 @@ public class WalletController {
     private final WalletService walletService;
 
     @PostMapping("/me")
-    public ResponseEntity<GetWalletResponseDto> getWallets(@AuthenticationPrincipal CustomUserDetails userDetails, GetWalletResponseDto request) {
+    public ResponseEntity<GetWalletResponseDto> getWallets(@AuthenticationPrincipal CustomUserDetails userDetails, @RequestBody GetWalletResponseDto request) {
         log.info("Getting wallet for user {}", userDetails.getUsername());
         GetWalletResponseDto responseDto = walletService.getWallet(userDetails, request.getWalletId());
         return new ResponseEntity<>(responseDto, HttpStatus.CREATED);
@@ -37,9 +37,9 @@ public class WalletController {
     }
 
     @PostMapping("/create")
-    public ResponseEntity<CreateWalletRequestDto> createWallet(@AuthenticationPrincipal CustomUserDetails userDetails, @RequestBody CreateWalletRequestDto request) {
+    public ResponseEntity<CreateWalletResponseDto> createWallet(@AuthenticationPrincipal CustomUserDetails userDetails, @RequestBody CreateWalletRequestDto request) {
         log.info("Creating wallet for user {}", userDetails.getUsername());
-        CreateWalletRequestDto responseDto = walletService.createWallet(userDetails, request);
+        CreateWalletResponseDto responseDto = walletService.createWallet(userDetails, request);
         return new ResponseEntity<>(responseDto, HttpStatus.CREATED);
     }
 

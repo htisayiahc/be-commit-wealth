@@ -42,12 +42,16 @@ public class UserService {
             throw new RuntimeException(ConstantValue.EMAIL_EXISTS_ERROR_MESSAGE);
         }
 
-        User user = new User(request);
+        User user = new User(request.getUsername(), request.getPassword(), request.getSalary(), request.getEmail(), request.getBirthdayDate());
         user.setId(UUID.randomUUID());
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         User savedUser = userRepository.save(user);
 
-        return UserRegistrationResponse.fromEntity(savedUser);
+        UserRegistrationResponse response = new UserRegistrationResponse();
+        response.setUserId(savedUser.getId());
+        response.setUsername(savedUser.getUsername());
+
+        return response;
     }
 
     public LoginResponse login(LoginRequest loginRequest) {

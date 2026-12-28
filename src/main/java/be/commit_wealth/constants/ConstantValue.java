@@ -24,4 +24,6 @@ public final class ConstantValue {
     public static final String EMAIL_EXISTS_ERROR_MESSAGE = "Email already exists";
 
     public static final String DATE_TIME_CONSTRAIN_ERROR_MESSAGE = "Datetime must be YYYY-MM-DDTHH:mm:ss format";
+
+    public static final String WALLET_NAME_DUPLICATE_ERROR_MESSAGE = "Wallet name already exists";
 }

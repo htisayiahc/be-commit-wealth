@@ -37,7 +37,7 @@ public class V002_InitWalletSchema {
                     .build();
 
             CollectionOptions options = CollectionOptions.empty()
-                    .validator(Validator.schema(schema));
+                    .validator(Validator.schema(schemaV2()));
 
             // สร้าง Collection พร้อม Schema Validation
             if (!mongoTemplate.collectionExists("wallets")) {
@@ -53,5 +53,23 @@ public class V002_InitWalletSchema {
         if (mongoTemplate.collectionExists("wallets")) {
             mongoTemplate.dropCollection("wallets");
         }
+    }
+
+    public static MongoJsonSchema schemaV2() {
+        return MongoJsonSchema.builder()
+                .required("userId", "walletName", "walletType", "startBalance")
+                .properties(
+                        JsonSchemaProperty.string("userId"),
+                        JsonSchemaProperty.string("walletName"),
+                        JsonSchemaProperty.string("walletType"),
+                        JsonSchemaProperty.decimal128("incomeTotal"),
+                        JsonSchemaProperty.decimal128("expendTotal"),
+                        JsonSchemaProperty.decimal128("startBalance"),
+                        JsonSchemaProperty.decimal128("summary"),
+                        JsonSchemaProperty.date("createdAt"),
+                        JsonSchemaProperty.date("updatedAt"),
+                        JsonSchemaProperty.string("createdBy"),
+                        JsonSchemaProperty.string("updatedBy")
+                ).build();
     }
 }

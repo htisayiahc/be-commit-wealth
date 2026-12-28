@@ -58,7 +58,10 @@ public class UserControllerTest {
         user.setId(UUID.randomUUID());
         user.setUsername("test");
 
-        UserRegistrationResponse testResponse = UserRegistrationResponse.fromEntity(user);
+
+        UserRegistrationResponse testResponse = new UserRegistrationResponse();
+        testResponse.setUserId(user.getId());
+        testResponse.setUsername("test");
 
         when(userService.registerUser(request)).thenReturn(testResponse);
 

@@ -14,6 +14,7 @@ import org.springframework.data.mongodb.core.mapping.FieldType;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Document(collection = "wallets")
@@ -21,10 +22,16 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 public class Wallet{
+
+    public Wallet(UUID userId, String walletName, String walletType){
+        this.userId = userId;
+        this.walletName = walletName;
+        this.walletType = walletType;
+    }
+
     @Id
     private UUID id = UUID.randomUUID();
 
-    @Indexed(unique = true)
     private UUID userId;
 
     private String walletName;
@@ -52,4 +59,10 @@ public class Wallet{
     private String createdBy;
 
     private String updatedBy;
+
+    private boolean deleted;
+
+    private LocalDateTime deletedAt;
+
+    private String deletedBy;
 }

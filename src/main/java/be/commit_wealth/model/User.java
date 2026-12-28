@@ -20,6 +20,14 @@ import java.util.UUID;
 @NoArgsConstructor
 public class User {
 
+    public User(String username, String password, Double salary, String email, String birthdayDate) {
+        this.username = username;
+        this.email = email;
+        this.password = password;
+        this.salary = salary;
+        this.birthdayDate = birthdayDate;
+    }
+
     @Id
     private UUID id;
 
@@ -44,11 +52,7 @@ public class User {
 
     private String updatedBy;
 
-    public User(UserRegistrationRequest userRegistrationRequest) {
-        this.username = userRegistrationRequest.getUsername();
-        this.email = userRegistrationRequest.getEmail();
-        this.password = userRegistrationRequest.getPassword();
-        this.salary = userRegistrationRequest.getSalary();
-        this.birthdayDate = userRegistrationRequest.getBirthdayDate();
-    }
+
+
+
 }

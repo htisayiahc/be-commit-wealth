@@ -6,17 +6,13 @@ import lombok.*;
 import java.util.UUID;
 
 
-@Value
+@Getter
+@Setter
 @Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class UserRegistrationResponse {
     private UUID userId;
 
     private String username;
-
-    public static UserRegistrationResponse fromEntity(User user) {
-        return UserRegistrationResponse.builder()
-                .userId(user.getId())
-                .username(user.getUsername())
-                .build();
-    }
 }

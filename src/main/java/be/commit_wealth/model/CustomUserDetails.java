@@ -25,7 +25,6 @@ public class CustomUserDetails implements UserDetails {
         this.authorities = authorities;
     }
 
-
     @Override
     public String getPassword() {
         return password;
